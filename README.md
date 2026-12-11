@@ -1,17 +1,17 @@
 # ASA-SVRG-RI
 
 論文「Averaged Snapshots and Approximated Full Gradients for the Stochastic Variance-Reduced Gradient Method」（`ASA-SVRG_revised_clean.pdf`）の各図を，PyTorch で再現するノートブック集である．
-各ノートブックは1ファイルで完結しており，Google Colab にアップロードして上から順に実行すれば，データのダウンロードから学習，図の描画までが完了する．
+各ノートブックは1ファイルで完結しており，一覧表の「Open in Colab」ボタンから Google Colab で開いて上から順に実行すれば，データのダウンロードから学習，図の描画までが完了する．
 
 ## ノートブックの一覧
 
-| ノートブック | 再現する図 | データ | モデル | GPU | 試行数 | 実行時間の目安 |
-| :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| [`ex001_fig1_mushroom.ipynb`](ex001_fig1_mushroom.ipynb) | Fig. 1（Mushroom，$`\rho = 298.4`$） | Mushroom | ロジスティック回帰 | 不要 | 40 | CPU で1〜1.5時間 |
-| [`ex002_fig2_cifar10.ipynb`](ex002_fig2_cifar10.ipynb) | Fig. 2（CIFAR-10，ミニバッチサイズ128） | CIFAR-10 | AlexNet（LayerNorm） | 必要 | 25 | RTX PRO 6000 で約3.5時間（T4 はその数倍） |
-| [`ex003_fig3_imagewoof.ipynb`](ex003_fig3_imagewoof.ipynb) | Fig. 3（ImageWoof，ミニバッチサイズ128，横軸は実時間） | ImageWoof | ResNet18（LayerNorm） | 必要 | 25 | RTX PRO 6000 で約9時間（T4 は数十時間） |
-| [`ex004_figB1_a9a_mse.ipynb`](ex004_figB1_a9a_mse.ipynb) | Fig. B-1（a9a，MSE 損失） | a9a | シグモイド＋最小二乗回帰 | 不要 | 25 | CPU で約3時間 |
-| [`ex005_figB2_a9a_bce.ipynb`](ex005_figB2_a9a_bce.ipynb) | Fig. B-2（a9a，BCE 損失） | a9a | ロジスティック回帰 | 不要 | 40 | CPU で約5時間 |
+| ノートブック | Colab | 再現する図 | データ | モデル | GPU | 試行数 | 実行時間の目安 |
+| :--- | :---: | :--- | :--- | :--- | :---: | :---: | :--- |
+| [`ex001_fig1_mushroom.ipynb`](ex001_fig1_mushroom.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex001_fig1_mushroom.ipynb) | Fig. 1（Mushroom，$`\rho = 298.4`$） | Mushroom | ロジスティック回帰 | 不要 | 40 | CPU で1〜1.5時間 |
+| [`ex002_fig2_cifar10.ipynb`](ex002_fig2_cifar10.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex002_fig2_cifar10.ipynb) | Fig. 2（CIFAR-10，ミニバッチサイズ128） | CIFAR-10 | AlexNet（LayerNorm） | 必要 | 25 | RTX PRO 6000 で約3.5時間（T4 はその数倍） |
+| [`ex003_fig3_imagewoof.ipynb`](ex003_fig3_imagewoof.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex003_fig3_imagewoof.ipynb) | Fig. 3（ImageWoof，ミニバッチサイズ128，横軸は実時間） | ImageWoof | ResNet18（LayerNorm） | 必要 | 25 | RTX PRO 6000 で約9時間（T4 は数十時間） |
+| [`ex004_figB1_a9a_mse.ipynb`](ex004_figB1_a9a_mse.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex004_figB1_a9a_mse.ipynb) | Fig. B-1（a9a，MSE 損失） | a9a | シグモイド＋最小二乗回帰 | 不要 | 25 | CPU で約3時間 |
+| [`ex005_figB2_a9a_bce.ipynb`](ex005_figB2_a9a_bce.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex005_figB2_a9a_bce.ipynb) | Fig. B-2（a9a，BCE 損失） | a9a | ロジスティック回帰 | 不要 | 40 | CPU で約5時間 |
 
 いずれのノートブックも，`SEEDS = [0]` とすれば約1/5の時間で動作を確かめられる．
 
@@ -30,7 +30,7 @@ SVRG 系の手法は，補正勾配 $`{\mathbf v} = \nabla f_B({\mathbf w}) - \n
 
 ## ex001：Fig. 1（Mushroom，$`\rho = 298.4`$）
 
-[`ex001_fig1_mushroom.ipynb`](ex001_fig1_mushroom.ipynb)
+[`ex001_fig1_mushroom.ipynb`](ex001_fig1_mushroom.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex001_fig1_mushroom.ipynb)
 
 | 項目 | 条件 |
 | :--- | :--- |
@@ -52,7 +52,7 @@ SVRG 系の手法は，補正勾配 $`{\mathbf v} = \nabla f_B({\mathbf w}) - \n
 
 ## ex002：Fig. 2（CIFAR-10，ミニバッチサイズ128）
 
-[`ex002_fig2_cifar10.ipynb`](ex002_fig2_cifar10.ipynb)
+[`ex002_fig2_cifar10.ipynb`](ex002_fig2_cifar10.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex002_fig2_cifar10.ipynb)
 
 | 項目 | 条件 |
 | :--- | :--- |
@@ -76,7 +76,7 @@ SVRG 系の手法は，補正勾配 $`{\mathbf v} = \nabla f_B({\mathbf w}) - \n
 
 ## ex003：Fig. 3（ImageWoof，ミニバッチサイズ128，横軸は実時間）
 
-[`ex003_fig3_imagewoof.ipynb`](ex003_fig3_imagewoof.ipynb)
+[`ex003_fig3_imagewoof.ipynb`](ex003_fig3_imagewoof.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex003_fig3_imagewoof.ipynb)
 
 | 項目 | 条件 |
 | :--- | :--- |
@@ -101,7 +101,7 @@ SVRG 系の手法は，補正勾配 $`{\mathbf v} = \nabla f_B({\mathbf w}) - \n
 
 ## ex004：Fig. B-1（a9a，MSE 損失）
 
-[`ex004_figB1_a9a_mse.ipynb`](ex004_figB1_a9a_mse.ipynb)
+[`ex004_figB1_a9a_mse.ipynb`](ex004_figB1_a9a_mse.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex004_figB1_a9a_mse.ipynb)
 
 先行研究（NFG-SVRG の論文）の付録の実験を再現し，実装が先行研究の結果と整合することを確かめる実験である．
 
@@ -124,7 +124,7 @@ SVRG 系の手法は，補正勾配 $`{\mathbf v} = \nabla f_B({\mathbf w}) - \n
 
 ## ex005：Fig. B-2（a9a，BCE 損失）
 
-[`ex005_figB2_a9a_bce.ipynb`](ex005_figB2_a9a_bce.ipynb)
+[`ex005_figB2_a9a_bce.ipynb`](ex005_figB2_a9a_bce.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex005_figB2_a9a_bce.ipynb)
 
 Fig. 1 と損失関数・モデル・手法を揃え，データセットだけを a9a に替えた実験である．
 
