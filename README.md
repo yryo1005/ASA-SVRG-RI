@@ -5,13 +5,13 @@
 
 ## ノートブックの一覧
 
-| ノートブック | Colab | 再現する図 | データ | モデル | GPU | 試行数 | 実行時間の目安 |
-| :--- | :---: | :--- | :--- | :--- | :---: | :---: | :--- |
-| [`ex001_fig1_mushroom.ipynb`](ex001_fig1_mushroom.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex001_fig1_mushroom.ipynb) | Fig. 1（Mushroom，$`\rho = 298.4`$） | Mushroom | ロジスティック回帰 | 不要 | 40 | CPU で1〜1.5時間 |
-| [`ex002_fig2_cifar10.ipynb`](ex002_fig2_cifar10.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex002_fig2_cifar10.ipynb) | Fig. 2（CIFAR-10，ミニバッチサイズ128） | CIFAR-10 | AlexNet（LayerNorm） | 必要 | 25 | RTX PRO 6000 で約3.5時間（T4 はその数倍） |
-| [`ex003_fig3_imagewoof.ipynb`](ex003_fig3_imagewoof.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex003_fig3_imagewoof.ipynb) | Fig. 3（ImageWoof，ミニバッチサイズ128，横軸は実時間） | ImageWoof | ResNet18（LayerNorm） | 必要 | 25 | RTX PRO 6000 で約9時間（T4 は数十時間） |
-| [`ex004_figB1_a9a_mse.ipynb`](ex004_figB1_a9a_mse.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex004_figB1_a9a_mse.ipynb) | Fig. B-1（a9a，MSE 損失） | a9a | シグモイド＋最小二乗回帰 | 不要 | 25 | CPU で約3時間 |
-| [`ex005_figB2_a9a_bce.ipynb`](ex005_figB2_a9a_bce.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex005_figB2_a9a_bce.ipynb) | Fig. B-2（a9a，BCE 損失） | a9a | ロジスティック回帰 | 不要 | 40 | CPU で約5時間 |
+| ノートブック | 再現する図 | データ | モデル | GPU | 試行数 | 実行時間の目安 |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- |
+| [`ex001_fig1_mushroom.ipynb`](ex001_fig1_mushroom.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex001_fig1_mushroom.ipynb) | Fig. 1（Mushroom，$`\rho = 298.4`$） | Mushroom | ロジスティック回帰 | 不要 | 40 | CPU で1〜1.5時間 |
+| [`ex002_fig2_cifar10.ipynb`](ex002_fig2_cifar10.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex002_fig2_cifar10.ipynb) | Fig. 2（CIFAR-10，ミニバッチサイズ128） | CIFAR-10 | AlexNet（LayerNorm） | 必要 | 25 | RTX PRO 6000 で約3.5時間（T4 はその数倍） |
+| [`ex003_fig3_imagewoof.ipynb`](ex003_fig3_imagewoof.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex003_fig3_imagewoof.ipynb) | Fig. 3（ImageWoof，ミニバッチサイズ128，横軸は実時間） | ImageWoof | ResNet18（LayerNorm） | 必要 | 25 | RTX PRO 6000 で約9時間（T4 は数十時間） |
+| [`ex004_figB1_a9a_mse.ipynb`](ex004_figB1_a9a_mse.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex004_figB1_a9a_mse.ipynb) | Fig. B-1（a9a，MSE 損失） | a9a | シグモイド＋最小二乗回帰 | 不要 | 25 | CPU で約3時間 |
+| [`ex005_figB2_a9a_bce.ipynb`](ex005_figB2_a9a_bce.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yryo1005/ASA-SVRG-RI/blob/main/ex005_figB2_a9a_bce.ipynb) | Fig. B-2（a9a，BCE 損失） | a9a | ロジスティック回帰 | 不要 | 40 | CPU で約5時間 |
 
 いずれのノートブックも，`SEEDS = [0]` とすれば約1/5の時間で動作を確かめられる．
 
