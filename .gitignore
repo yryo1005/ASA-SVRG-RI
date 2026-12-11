@@ -13,8 +13,17 @@ __pycache__/
 datasets/
 outputs/
 # VS Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/pdf-style.css
+.vscode/
 # WSL
 *.Identifier
+# 再現に関係しないファイル（AI エージェントの規約・作業記録，元のプログラム，論文，参考資料）
+.ai/
+.gitmodules
+.orders/
+.reports/
+.logs/
+AGENTS.md
+CLAUDE.md
+ASA-SVRG/
+ASA-SVRG_revised_clean.pdf
+学習班_2026_08.ipynb
